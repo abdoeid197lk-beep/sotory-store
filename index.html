@@ -5,66 +5,94 @@
 <title>سطوري | من فكرتك ... لمنتجك</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--o:#F28C0F;--od:#A85B00;--ink:#2C2E30;--mu:#62666B;--bg:#F3F4F6;--line:#DDE1E6}
+:root{--o:#F28C0F;--od:#A85B00;--ink:#2C2E30;--mu:#62666B;--bg:#F6F4F0;--card:#FFFFFF;--line:#E4E0D8}
 *{box-sizing:border-box;font-family:Cairo,sans-serif}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:80px}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65;padding-bottom:84px}
 .w{max-width:1080px;margin:auto;padding:0 16px}.hidden{display:none!important}
-header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
-header .w,.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}header .w{padding-block:8px}
-.brand{display:flex;gap:8px;align-items:center}.brand img{width:44px;height:44px;border-radius:10px}
-a{color:inherit;text-decoration:none}nav{display:flex;gap:16px;font-weight:600}
-.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 16px;font-weight:800;cursor:pointer;display:inline-block;text-align:center}
-.p{background:var(--o);border-color:var(--o);color:var(--ink)}.full{width:100%}.btn:disabled{opacity:.5;cursor:default}
-.hero{margin-top:16px;padding:24px 48px 24px 24px;border-radius:14px;background:linear-gradient(to left,transparent 27px,var(--o) 27px 29px,transparent 29px),repeating-linear-gradient(#fff 0 39px,#dbe6f3 39px 40px)}
-h1{font-size:clamp(26px,5vw,40px);line-height:40px;margin:0 0 40px}h2{margin:32px 0 12px;scroll-margin-top:80px}
-.steps{display:flex;flex-wrap:wrap;gap:8px 32px;padding-inline-start:20px;font-weight:600}
-input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
-label{display:block;font-weight:600;font-size:14px;margin-top:8px}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:8px 0}.cats button{white-space:nowrap}.on{background:var(--ink);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
-.img{aspect-ratio:1;width:100%;object-fit:cover;border-radius:8px;background:var(--bg);display:grid;place-items:center;color:var(--mu)}
-.card h3{margin:0;font-size:16px}.mu{color:var(--mu);font-size:13px}.price{font-weight:800;font-size:19px;color:var(--od);margin-top:auto}
-.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px}
-#drawer{position:fixed;inset:0;background:#0007;z-index:10}
-.panel{background:#fff;width:min(440px,100%);height:100%;overflow:auto;padding:16px}
-.item{border-bottom:1px solid var(--line);padding:8px 0}.item .btn{padding:2px 12px}
-#bar{position:fixed;bottom:0;inset-inline:0;z-index:6;padding:10px 16px;background:#fff;border-top:1px solid var(--line)}
-#toast{position:fixed;top:72px;inset-inline:16px;z-index:20;background:var(--ink);color:#fff;padding:10px;border-radius:10px;text-align:center}
-footer{margin-top:32px;text-align:center}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header .w,.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}header .w{padding-block:10px}
+.brand{display:flex;gap:10px;align-items:center}.brand img{width:42px;height:42px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
+a{color:inherit;text-decoration:none}nav{display:flex;gap:14px;font-weight:600}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 16px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.p{background:var(--o);border-color:var(--o);color:#fff}.full{width:100%}.btn:disabled{opacity:.5;cursor:default}
+.hero{margin-top:18px;padding:28px 24px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+h1{font-size:clamp(24px,4.5vw,36px);line-height:1.35;margin:0 0 10px}h2{margin:34px 0 12px;scroll-margin-top:84px;font-size:22px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;padding:0;list-style:none;margin:14px 0 0}
+.steps li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:600;font-size:14px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:15px;color:var(--ink)}
+label{display:block;font-weight:600;font-size:14px;margin-top:10px}
+.file-box{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding:10px 12px;border:1px dashed #C9C2B6;border-radius:10px;background:#FAF8F5;cursor:pointer}
+.file-box input[type=file]{display:none}
+.file-cta{background:var(--ink);color:#fff;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:700;white-space:nowrap}
+.file-name{font-size:13px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:8px 0}.cats button{white-space:nowrap}.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.img{aspect-ratio:1;width:100%;object-fit:cover;border-radius:10px;background:var(--bg);display:grid;place-items:center;color:var(--mu);font-weight:700}
+.card h3{margin:0;font-size:16px}.mu{color:var(--mu);font-size:13px}.price{font-weight:800;font-size:18px;color:var(--od);margin-top:auto}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 16px}
+#drawer{position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:10;display:flex;justify-content:flex-start}
+.panel{background:var(--card);width:min(440px,100%);height:100%;overflow:auto;padding:18px}
+.item{border-bottom:1px solid var(--line);padding:10px 0}.item .btn{padding:3px 11px;font-size:13px}
+#bar{position:fixed;bottom:0;inset-inline:0;z-index:6;padding:10px 16px;background:rgba(255,255,255,.96);border-top:1px solid var(--line)}
+#toast{position:fixed;top:72px;inset-inline:16px;z-index:20;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;text-align:center;font-weight:700}
+.receipt{margin-top:12px;padding:12px;border-radius:10px;background:#F8FAF9;border:1px solid #CFE3DA}
+footer{margin-top:36px;padding:20px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:center}
 </style></head><body>
 <header><div class="w"><a class="brand" href="#top"><img src="logo-sotory.jpg" alt="" onerror="this.remove()"><span><b id="brandName">سطوري</b><div class="mu" id="slogan">من فكرتك ... لمنتجك</div></span></a>
 <nav><a href="#shop">المنتجات</a><a href="#print">اطبع ملفك</a></nav></div></header>
 <main class="w" id="top">
-<section class="hero"><h1>ورقك ومطبوعاتك، جاهزة على سطورك</h1><a class="btn p" href="#shop">تسوّق المنتجات</a> <a class="btn" href="#print">احسب سعر الطباعة</a></section>
-<ol class="steps"><li>اختار منتجك أو مواصفات الطباعة</li><li>أكد الطلب بعنوانك</li><li>حوّل على <span class="num">01041402062</span></li><li>ابعت الإيصال على واتساب</li></ol>
+<section class="hero">
+  <h1>ورقك ومطبوعاتك، جاهزة على سطورك</h1>
+  <p class="mu" style="margin:0 0 14px;font-size:15px">منتجات ورقية وهدايا جاهزة، وخدمة طباعة ملفات بمواصفات واضحة.</p>
+  <div class="row" style="justify-content:flex-start"><a class="btn p" href="#shop">تسوّق المنتجات</a><a class="btn" href="#print">احسب سعر الطباعة</a></div>
+  <ol class="steps">
+    <li>1. اختر المنتج أو الطباعة</li>
+    <li>2. أكّد الطلب بعنوانك</li>
+    <li>3. تصلك رسالة التأكيد</li>
+    <li>4. أتمّم الدفع عبر واتساب</li>
+  </ol>
+</section>
 <h2 id="shop">المنتجات</h2>
 <input id="search" type="search" placeholder="ابحث عن منتج" aria-label="بحث" oninput="renderProducts()">
 <div id="cats" class="cats"></div><div id="grid" class="grid">جاري تحميل المنتجات…</div>
 <h2 id="print">اطبع ملفك</h2>
 <div class="card"><div class="form">
-<label>ملف الطباعة (PDF)<input type="file" accept="application/pdf" onchange="readPdf(this.files[0])"></label>
-<label>غلاف منفصل (اختياري)<input id="cover" type="file" accept="application/pdf,image/*" onchange="quote()"></label>
+<label>ملف الطباعة (PDF)
+  <span class="file-box" onclick="this.querySelector('input').click()">
+    <span class="file-name" id="pdfName">لم يتم اختيار ملف</span>
+    <span class="file-cta">اختيار ملف</span>
+    <input type="file" accept="application/pdf" onchange="readPdf(this.files[0])">
+  </span>
+</label>
+<label>غلاف منفصل (اختياري)
+  <span class="file-box" onclick="this.querySelector('input').click()">
+    <span class="file-name" id="coverName">اختياري</span>
+    <span class="file-cta">إرفاق غلاف</span>
+    <input id="cover" type="file" accept="application/pdf,image/*" onchange="onCoverChange()">
+  </span>
+</label>
 <label>المقاس<select id="paper_size" onchange="quote()"><option>A4</option><option>A5</option></select></label>
 <label>الوجه<select id="sides" onchange="quote()"><option value="double">وش وظهر</option><option value="single">وش واحد</option></select></label>
 <label>الألوان<select id="print_type" onchange="quote()"><option value="bw">أبيض وأسود</option><option value="color">ألوان</option></select></label>
 <label>التقفيل<select id="binding_type" onchange="quote()"><option value="none">بدون</option><option value="staple">تدبيس</option><option value="spiral">تكعيب سلك</option><option value="softcover">سوفت كافر</option></select></label>
 <label>عدد الصفحات<input id="pdf_pages" type="number" min="1" max="2000" value="20" oninput="quote()"></label>
 <label>عدد النسخ<input id="copies" type="number" min="1" max="500" value="1" oninput="quote()"></label>
-</div><p class="mu" id="fileInfo">بعد تأكيد الطلب ابعت ملف الطباعة والغلاف على واتساب.</p>
+</div>
+<p class="mu" id="fileInfo">بعد تأكيد الطلب يتم إرسال تفاصيله وملفات الطباعة عبر واتساب.</p>
 <div class="row"><div><div class="price" id="qPrice">…</div><div class="mu" id="qMeta"></div></div><button class="btn p" id="addPrint" onclick="addPrint()" disabled>أضف الطباعة للسلة</button></div></div>
-<footer><a class="btn" target="_blank" rel="noopener" href="https://wa.me/201041402062">كلمنا على واتساب</a><p class="mu">الدفع بتحويل مسبق: فودافون كاش أو إنستاباي</p></footer>
+<footer><a class="btn p" target="_blank" rel="noopener" href="https://wa.me/201041402062">تواصل معنا على واتساب</a><p class="mu" style="margin-bottom:0">إتمام الطلب وتفاصيل الدفع يتم عبر واتساب بعد تسجيل الطلب.</p></footer>
 </main>
-<div id="bar"><button class="btn p full" onclick="cartOpen(true)">السلة (<span id="count">0</span>) <span id="barTotal"></span></button></div>
+<div id="bar"><div class="w" style="padding:0"><button class="btn p full" onclick="cartOpen(true)">السلة (<span id="count">0</span>) <span id="barTotal"></span></button></div></div>
 <div id="drawer" class="hidden" onclick="if(event.target===this)cartOpen(false)"><div class="panel">
-<div class="row"><h3>سلة الطلب</h3><button class="btn" onclick="cartOpen(false)">إغلاق</button></div>
+<div class="row"><h3 style="margin:0">سلة الطلب</h3><button class="btn" onclick="cartOpen(false)">إغلاق</button></div>
 <div id="items"></div>
 <label>الاسم<input id="name" autocomplete="name"></label>
 <label>رقم الموبايل (واتساب)<input id="phone" type="tel" autocomplete="tel"></label>
 <label>المحافظة<select id="gov" onchange="renderCart()"></select></label>
 <label>العنوان بالتفصيل<textarea id="addr" rows="2"></textarea></label>
 <p id="sum"></p><button class="btn p full" id="send" onclick="submitOrder()">تأكيد الطلب</button>
-<p class="mu">التحويل على <b class="num">01041402062</b></p><div id="result"></div>
+<div id="result"></div>
 </div></div>
 <div id="toast" class="hidden" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -83,25 +111,25 @@ function save(){key=null;try{localStorage.setItem("sotory_cart",JSON.stringify(c
 function renderCart(){
 const sub=cart.reduce((s,i)=>s+i.price*i.qty,0),o=$("gov").selectedOptions[0],ship=Number(o?.dataset.cost||0);
 $("count").textContent=cart.reduce((s,i)=>s+i.qty,0);$("barTotal").textContent=cart.length?money(sub):"";
-$("items").innerHTML=cart.map((i,n)=>`<div class="item"><b>${esc(i.title)}</b><div class="row"><span>${money(i.price*i.qty)}</span><span>${i.type==="product"?`<button class="btn" onclick="qty(${n},1)" aria-label="زيادة">+</button> ${i.qty} <button class="btn" onclick="qty(${n},-1)" aria-label="نقص">−</button> `:""}<button class="btn" onclick="cart.splice(${n},1);save()">حذف</button></span></div></div>`).join("")||"<p>السلة فارغة. اختار منتج أو أضف طباعة.</p>";
-$("sum").innerHTML=`المنتجات: ${money(sub)}<br>الشحن: ${$("gov").value?money(ship):"اختار المحافظة"}<br><b>الإجمالي: ${money(sub+ship)}</b>`}
+$("items").innerHTML=cart.map((i,n)=>`<div class="item"><b>${esc(i.title)}</b><div class="row"><span>${money(i.price*i.qty)}</span><span>${i.type==="product"?`<button class="btn" onclick="qty(${n},1)" aria-label="زيادة">+</button> ${i.qty} <button class="btn" onclick="qty(${n},-1)" aria-label="نقص">−</button> `:""}<button class="btn" onclick="cart.splice(${n},1);save()">حذف</button></span></div></div>`).join("")||"<p class='mu'>السلة فارغة. اختر منتج أو أضف طباعة.</p>";
+$("sum").innerHTML=`المنتجات: ${money(sub)}<br>الشحن: ${$("gov").value?money(ship):"اختر المحافظة"}<br><b>الإجمالي: ${money(sub+ship)}</b>`}
 function qty(n,d){const i=cart[n],max=Math.min(200,product(i.product_id)?.total_qty??200);if(i.qty+d>max)return toast("دي كل الكمية المتاحة");i.qty=Math.max(1,i.qty+d);save()}
 function add(id){const p=product(id),i=cart.find(x=>x.product_id===id);if(i)qty(cart.indexOf(i),1);else{cart.push({type:"product",product_id:id,title:p.name,price:Number(p.selling_price),qty:1});save()}toast("المنتج في السلة")}
 function renderProducts(){
 $("cats").innerHTML=[{id:"all",name:"الكل"},...cat.categories].map(c=>`<button class="btn ${String(c.id)===active?"on":""}" onclick="active='${Number(c.id)||"all"}';renderProducts()">${esc(c.name)}</button>`).join("");
 const s=$("search").value.trim().toLowerCase();
 $("grid").innerHTML=cat.products.filter(p=>(active==="all"||String(p.category_id)===active)&&p.name.toLowerCase().includes(s)).map(p=>{const c=p.kind==="custom",out=!c&&p.total_qty<=0;
-return `<article class="card">${p.image_url?`<img class="img" loading="lazy" src="${esc(p.image_url)}" alt="${esc(p.name)}">`:`<div class="img">سطوري</div>`}<span class="mu">${c?"مخصص وتوزيعات":"جاهز"}</span><h3>${esc(p.name)}</h3><div class="mu">${esc(p.description)}</div><div class="price">${c?"حسب الاتفاق":money(p.selling_price)}</div>${c?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent("مرحباً سطوري، أرغب في طلب منتج مخصص: "+p.name)}">اطلب على واتساب</a>`:`<button class="btn p" ${out?"disabled":`onclick="add(${Number(p.id)})"`}>${out?"نفد المخزون":"أضف للسلة"}</button>`}</article>`}).join("")||"<p>مفيش منتجات مطابقة دلوقتي.</p>"}
+return `<article class="card">${p.image_url?`<img class="img" loading="lazy" src="${esc(p.image_url)}" alt="${esc(p.name)}">`:`<div class="img">سطوري</div>`}<span class="mu">${c?"مخصص وتوزيعات":"جاهز"}</span><h3>${esc(p.name)}</h3><div class="mu">${esc(p.description)}</div><div class="price">${c?"حسب الاتفاق":money(p.selling_price)}</div>${c?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent("مرحباً سطوري، أرغب في طلب منتج مخصص: "+p.name)}">اطلب على واتساب</a>`:`<button class="btn p" ${out?"disabled":`onclick="add(${Number(p.id)})"`}>${out?"نفد المخزون":"أضف للسلة"}</button>`}</article>`}).join("")||"<p class='mu'>مفيش منتجات مطابقة دلوقتي.</p>"}
 async function load(){try{const r=await fetch(API+"/api/public/catalog");if(!r.ok)throw 0;cat=await r.json();
-$("brandName").textContent=cat.brand;$("slogan").textContent=cat.slogan;
-if(cat.payment?.number)document.querySelectorAll(".num").forEach(e=>e.textContent=cat.payment.number);
+$("brandName").textContent=cat.brand||"سطوري";$("slogan").textContent=cat.slogan||"من فكرتك ... لمنتجك";
 $("gov").innerHTML=`<option value="">اختر المحافظة</option>`+cat.shipping.map(s=>`<option value="${esc(s.governorate)}" data-cost="${Number(s.cost)}">${esc(s.governorate)} (${money(s.cost)})</option>`).join("");
 cart=cart.filter(i=>{if(i.type!=="product")return true;const p=product(i.product_id);if(!p||p.total_qty<=0)return false;i.price=Number(p.selling_price);i.qty=Math.min(i.qty,p.total_qty);return true});
 renderProducts();save()}catch{$("grid").innerHTML=`<div>تعذر تحميل المنتجات. تأكد من الإنترنت. <button class="btn" onclick="load()">حاول تاني</button></div>`}}
 const spec=()=>({...Object.fromEntries(["paper_size","sides","print_type","binding_type","pdf_pages","copies"].map(k=>[k,$(k).value])),has_cover:$("cover").files.length>0});
+function onCoverChange(){const f=$("cover").files[0];$("coverName").textContent=f?f.name:"اختياري";quote()}
 function quote(){q=null;$("addPrint").disabled=true;$("qPrice").textContent="جاري الحساب…";clearTimeout(timer);const n=++seq;
-timer=setTimeout(async()=>{const s=spec();try{const r=await fetch(API+"/api/public/print-quote",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(s)});if(!r.ok)throw 0;const d=await r.json();if(n!==seq)return;q={...s,...d};$("qPrice").textContent=money(d.total_price);$("qMeta").textContent=`${d.total_sheets} ورقة. ${d.cover_note}`;$("addPrint").disabled=false}catch{if(n===seq)$("qPrice").textContent="تعذر الحساب، عدّل أي اختيار للمحاولة تاني"}},500)}
-async function readPdf(f){if(!f)return;try{const lib=window.pdfjsLib;lib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";const d=await lib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;$("pdf_pages").value=d.numPages;toast(`الملف ${d.numPages} صفحة`);quote()}catch{toast("مقدرناش نقرا الملف، اكتب عدد الصفحات")}}
+timer=setTimeout(async()=>{const s=spec();try{const r=await fetch(API+"/api/public/print-quote",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(s)});if(!r.ok)throw 0;const d=await r.json();if(n!==seq)return;q={...s,...d};$("qPrice").textContent=money(d.total_price);$("qMeta").textContent=`${d.total_sheets} ورقة • ${d.copies} نسخة`;$("addPrint").disabled=false}catch{if(n===seq)$("qPrice").textContent="تعذر الحساب، عدّل أي اختيار للمحاولة تاني"}},500)}
+async function readPdf(f){if(!f)return;$("pdfName").textContent=f.name;try{const lib=window.pdfjsLib;lib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";const d=await lib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;$("pdf_pages").value=d.numPages;toast(`الملف ${d.numPages} صفحة`);quote()}catch{toast("مقدرناش نقرا الملف، اكتب عدد الصفحات")}}
 function addPrint(){if(!q)return;cart.push({type:"print",title:`طباعة ${q.pdf_pages} صفحة (${q.paper_size}، ${q.copies} نسخة)`,price:q.total_price,qty:1,paper_size:q.paper_size,sides:q.sides,print_type:q.print_type,binding_type:q.binding_type,pdf_pages:q.pdf_pages,copies:q.copies,has_cover:q.has_cover});save();cartOpen(true)}
 async function submitOrder(){
 const b={customer_name:$("name").value.trim(),customer_phone:latin($("phone").value).replace(/[\s-]/g,""),governorate:$("gov").value,address_details:$("addr").value.trim(),items:cart};
@@ -110,7 +138,7 @@ if(!/^(\+?20|0)1[0125]\d{8}$/.test(b.customer_phone))return toast("اكتب رق
 if(!b.governorate||!b.address_details)return toast("اختار المحافظة واكتب العنوان");
 key=key||"web-"+crypto.randomUUID();$("send").disabled=true;
 try{const r=await fetch(API+"/api/public/orders",{method:"POST",headers:{"Content-Type":"application/json","Idempotency-Key":key},body:JSON.stringify(b)}),d=await r.json();if(!r.ok)throw Error(d.error);
-cart=[];save();$("result").innerHTML=`<p>طلبك <b>${esc(d.order_number)}</b> اتسجل بإجمالي <b>${money(d.total_amount)}</b>. حوّل على <b>${esc(d.payment_number)}</b>.</p><a class="btn p full" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent("طلب رقم "+d.order_number+"، مرفق إيصال التحويل وملفات الطباعة إن وجدت")}">ابعت الإيصال على واتساب</a>`}
+cart=[];save();$("result").innerHTML=`<div class="receipt"><p style="margin:0 0 6px">تم تسجيل طلبك رقم <b>${esc(d.order_number)}</b> بإجمالي <b>${money(d.total_amount)}</b>.</p><p class="mu" style="margin:0 0 10px">ستصلك رسالة بتفاصيل الطلب وبيانات الدفع على واتساب، ويمكنك إرفاق الإيصال أو الملفات هنا.</p><a class="btn p full" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent("طلب رقم "+d.order_number+" — إرفاق الإيصال / ملفات الطباعة")}">فتح واتساب لإرسال الإيصال</a></div>`}
 catch(e){toast(e.message||"تعذر إتمام الطلب، حاول تاني")}finally{$("send").disabled=false}}
 renderCart();quote();load();
 </script></body></html>
