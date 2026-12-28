@@ -394,7 +394,67 @@
             <button onclick="closePolicyModal()" class="w-full bg-stone-100 hover:bg-stone-200 text-stone-800 py-2.5 rounded-xl font-bold text-sm">حسناً</button>
         </div>
     </div>
+    <div id="invoice-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
+        <div id="customer-invoice-print" class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl modal-enter max-h-[92vh] overflow-y-auto space-y-5 text-stone-800">
+            <div class="flex flex-wrap items-center justify-between gap-4 bg-brand-50 border border-brand-100 rounded-2xl p-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-brand-500 text-white font-extrabold text-2xl flex items-center justify-center">س</div>
+                    <div>
+                        <div class="font-extrabold text-xl text-stone-900">براند سطوري</div>
+                        <div class="text-xs text-stone-500">من فكرتك ... لمنتجك</div>
+                    </div>
+                </div>
+                <div class="text-left text-xs sm:text-sm space-y-0.5">
+                    <div class="font-extrabold text-brand-600 text-lg">فاتورة طلب</div>
+                    <div><b>رقم:</b> <span id="inv-number">—</span></div>
+                    <div><b>التاريخ:</b> <span id="inv-date">—</span></div>
+                    <div><b>الحالة:</b> بانتظار مراجعة التحويل</div>
+                </div>
+            </div>
 
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm border border-surface-border rounded-2xl p-4 bg-stone-50/60">
+                <div><span class="text-stone-500">العميل:</span> <b id="inv-name">—</b></div>
+                <div><span class="text-stone-500">الموبايل:</span> <b id="inv-phone">—</b></div>
+                <div><span class="text-stone-500">المحافظة:</span> <b id="inv-gov">—</b></div>
+                <div><span class="text-stone-500">العنوان:</span> <b id="inv-address">—</b></div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-xs sm:text-sm border-collapse">
+                    <thead>
+                        <tr class="bg-stone-800 text-white">
+                            <th class="py-2.5 px-3 text-right rounded-tr-xl">البند</th>
+                            <th class="py-2.5 px-3 text-center">الكمية</th>
+                            <th class="py-2.5 px-3 text-center">الإجمالي</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inv-items-body" class="divide-y divide-surface-border"></tbody>
+                </table>
+            </div>
+
+            <div class="mr-auto max-w-xs space-y-2 text-sm">
+                <div class="flex justify-between text-stone-600"><span>إجمالي الأصناف:</span><span id="inv-subtotal" class="font-bold">0 ج.م</span></div>
+                <div class="flex justify-between text-stone-600"><span>الشحن:</span><span id="inv-shipping" class="font-bold">0 ج.م</span></div>
+                <div class="flex justify-between bg-brand-500 text-white font-extrabold px-4 py-2.5 rounded-xl text-base">
+                    <span>الإجمالي النهائي</span>
+                    <span id="inv-total">0 ج.م</span>
+                </div>
+            </div>
+
+            <div class="text-center pt-3 border-t-2 border-brand-500 text-xs text-stone-500">
+                شكراً لتعاملكم مع براند سطوري — احتفظ بهذه الفاتورة لمتابعة الطلب عبر واتساب.
+            </div>
+
+            <div class="no-print flex flex-wrap gap-2 pt-1">
+                <button onclick="window.print()" class="flex-1 bg-brand-500 hover:bg-brand-600 text-white py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-print"></i> طباعة / حفظ PDF
+                </button>
+                <button onclick="closeInvoiceModal()" class="px-5 bg-stone-100 hover:bg-stone-200 text-stone-800 py-2.5 rounded-xl text-sm font-bold">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script>
         const API_BASE = 'https://sotoury-api.abdo-eid197lk.workers.dev';
@@ -644,10 +704,24 @@
             try {
                 const res = await fetch(`${API_BASE}/api/public/orders`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey }, body: JSON.stringify({ customer_name: name, customer_phone: phone, governorate: gov, address_details: address, items: itemsPayload }) });
                 const data = await res.json(); if (!res.ok) throw new Error(data.error || 'تعذر تسجيل الطلب');
-                const summary = cart.map((i) => `${i.name} × ${i.qty}`).join('، ');
+const cartSnapshot = [...cart];
+                const summary = cartSnapshot.map((i) => `${i.name} × ${i.qty}`).join('، ');
                 cart = []; saveAndRenderCart();
+                const subtotal = cartSnapshot.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
+                const shipping = Math.max(0, Number(data.total_amount || 0) - subtotal);
+                lastOrderReceipt = {
+                    order_number: data.order_number,
+                    total_amount: data.total_amount,
+                    subtotal,
+                    shipping,
+                    customer_name: name,
+                    customer_phone: phone,
+                    governorate: gov,
+                    address_details: address,
+                    items: cartSnapshot,
+                };
                 const waText = `طلب رقم ${data.order_number}\nالاسم: ${name}\nالمحافظة: ${gov}\nالأصناف: ${summary}\nالإجمالي: ${money(data.total_amount)}\nمرفق إيصال التحويل.`;
-                document.getElementById('order-receipt').innerHTML = `<div class="mt-3 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2 text-sm"><div class="font-extrabold text-emerald-900">تم تسجيل طلبك رقم ${esc(data.order_number)}</div><div class="text-emerald-800">الإجمالي: <b>${money(data.total_amount)}</b> — تم استلام ملفاتك وبيانات طلبك.</div><a target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}" class="w-full mt-2 bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-base"></i> إرسال الإيصال على واتساب</a></div>`;
+                document.getElementById('order-receipt').innerHTML = `<div class="mt-3 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2 text-sm"><div class="font-extrabold text-emerald-900">تم تسجيل طلبك رقم ${esc(data.order_number)}</div><div class="text-emerald-800">الإجمالي: <b>${money(data.total_amount)}</b> — تم استلام ملفاتك وبيانات طلبك.</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><button type="button" onclick="openInvoiceModal()" class="bg-stone-900 hover:bg-stone-800 text-white py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2"><i class="fa-solid fa-file-invoice"></i> عرض / حفظ الفاتورة PDF</button><a target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}" class="bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-base"></i> إرسال الإيصال على واتساب</a></div></div>`;
                 showToast('تم تسجيل الطلب بنجاح');
             } catch (err) { showToast(err.message || 'تعذر إتمام الطلب', true); } finally { btn.disabled = false; }
         }
@@ -673,7 +747,35 @@
         };
 
         function openPolicyModal(key) { const p = policiesData[key]; if (!p) return; document.getElementById('policy-title').textContent = p.title; document.getElementById('policy-body').textContent = p.body; const m = document.getElementById('policy-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+        function openInvoiceModal() {
+            if (!lastOrderReceipt) return;
+            const r = lastOrderReceipt;
+            document.getElementById('inv-number').textContent = r.order_number;
+            document.getElementById('inv-date').textContent = new Date().toLocaleDateString('ar-EG');
+            document.getElementById('inv-name').textContent = r.customer_name;
+            document.getElementById('inv-phone').textContent = r.customer_phone;
+            document.getElementById('inv-gov').textContent = r.governorate;
+            document.getElementById('inv-address').textContent = r.address_details;
+            document.getElementById('inv-items-body').innerHTML = r.items.map((it) => `
+                <tr>
+                    <td class="py-2.5 px-3 font-bold text-stone-900">${esc(it.name)}<div class="text-[11px] text-stone-500 font-normal">${esc(it.details || '')}</div></td>
+                    <td class="py-2.5 px-3 text-center">${Number(it.qty || 1)}</td>
+                    <td class="py-2.5 px-3 text-center font-bold">${money(Number(it.price || 0) * Number(it.qty || 1))}</td>
+                </tr>
+            `).join('');
+            document.getElementById('inv-subtotal').textContent = money(r.subtotal);
+            document.getElementById('inv-shipping').textContent = money(r.shipping);
+            document.getElementById('inv-total').textContent = money(r.total_amount);
+            const m = document.getElementById('invoice-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
 
+        function closeInvoiceModal() {
+            const m = document.getElementById('invoice-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
         window.onload = () => { saveAndRenderCart(); calculatePrintPrice(); loadCatalog(); };
     </script>
 </body>
