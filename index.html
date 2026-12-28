@@ -61,12 +61,13 @@
                 <a href="#policies" class="hover:text-brand-600 transition py-2">الشحن والسياسات</a>
             </nav>
 
-            <div class="flex items-center gap-2 sm:gap-3">
+            <div class="... flex items-center gap-2 shrink-0">
                 <button onclick="openCartDrawer()" class="relative bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 shadow-sm transition active:scale-95">
                     <i class="fa-solid fa-cart-shopping"></i>
                     <span class="hidden sm:inline">السلة</span>
-                    <button type="button" onclick="openTrackModal()" class="px-3.5 py-2 rounded-xl border border-surface-border bg-white hover:bg-brand-50 text-xs sm:text-sm font-bold text-stone-800 flex items-center gap-1.5">
-                      <i class="fa-solid fa-magnifying-glass"></i> تتبع طلبك
+                    <button type="button" onclick="openTrackModal()" class="px-3 py-2 rounded-xl border border-surface-border bg-white hover:bg-brand-50 text-xs font-bold text-stone-800 flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+                      <i class="fa-solid fa-magnifying-glass"></i>
+                      <span class="hidden sm:inline">تتبع طلبك</span>
                     </button>
                     <span id="cart-count-badge" class="bg-white text-brand-600 text-xs font-extrabold px-2 py-0.5 rounded-full min-w-[22px] text-center">0</span>
                 </button>
