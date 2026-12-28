@@ -136,7 +136,7 @@
                     </div>
                     <div class="flex items-center gap-3 bg-white p-3.5 rounded-2xl border border-surface-border">
                         <span class="w-8 h-8 rounded-full bg-brand-100 text-brand-700 font-extrabold flex items-center justify-center shrink-0 text-sm">4</span>
-                        <div class="text-xs sm:text-sm font-bold text-stone-800">أتمم الدفع بسهولة عبر واتساب</div>
+                        <div class="text-xs sm:text-sm font-bold text-stone-800">حوّل المبلغ وارفع الإيصال</div>
                     </div>
                 </div>
             </div>
@@ -193,9 +193,9 @@
                                 <label class="flex items-center justify-between gap-3 bg-stone-50 border-2 border-dashed border-stone-300 hover:border-brand-500 rounded-xl px-4 py-3 cursor-pointer transition">
                                     <div class="truncate text-xs sm:text-sm text-stone-600" id="main-file-name">لم يتم اختيار ملف</div>
                                     <span class="bg-stone-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg shrink-0">اختر ملف</span>
-                                    <input type="file" id="main-file-input" accept="application/pdf,.pdf,.doc,.docx,.ppt,.pptx" class="hidden" onchange="readPdfFile(this.files[0])">
+                                    <input type="file" id="main-file-input" accept="application/pdf,.pdf" class="hidden" onchange="readPdfFile(this.files[0])">
                                 </label>
-                                <p id="upload-status-text" class="text-[11px] text-stone-400 mt-1.5">الصيغ المدعومة: PDF (حد أقصى 25MB للرفع المباشر). تأكد من ترك هوامش مناسبة.</p>
+                                <p id="upload-status-text" class="text-[11px] text-stone-400 mt-1.5">الصيغ المدعومة: PDF (حد أقصى 20MB للرفع المباشر). تأكد من ترك هوامش مناسبة.</p>
                             </div>
 
                             <div>
@@ -216,15 +216,14 @@
                                 <label for="paper-size" class="block text-sm font-bold text-stone-800 mb-2">المقاس</label>
                                 <select id="paper-size" onchange="calculatePrintPrice()" class="w-full bg-stone-50 border border-surface-border rounded-xl px-3 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
                                     <option value="A4" data-mult="1">A4 (القياسي)</option>
-                                    <option value="A3" data-mult="2">A3 (كبير)</option>
                                     <option value="A5" data-mult="0.75">A5 (نصف ورقة)</option>
                                 </select>
                             </div>
                             <div>
                                 <label for="print-color" class="block text-sm font-bold text-stone-800 mb-2">الألوان</label>
                                 <select id="print-color" onchange="calculatePrintPrice()" class="w-full bg-stone-50 border border-surface-border rounded-xl px-3 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
-                                    <option value="bw" data-price="0.8">أبيض وأسود (0.8 ج.م/ورقة)</option>
-                                    <option value="color" data-price="2.5">ألوان كاملة (2.5 ج.م/ورقة)</option>
+                                    <option value="bw" data-price="0.8">أبيض وأسود</option>
+                                    <option value="color" data-price="2.5">ألوان كاملة</option>
                                 </select>
                             </div>
                             <div>
@@ -241,9 +240,9 @@
                                 <label for="print-binding" class="block text-sm font-bold text-stone-800 mb-2">التقفيل / التجليد</label>
                                 <select id="print-binding" onchange="calculatePrintPrice()" class="w-full bg-stone-50 border border-surface-border rounded-xl px-3 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
                                     <option value="none" data-price="0">بدون تقفيل</option>
-                                    <option value="staple" data-price="2">تدبيس جانبي (+2 ج.م)</option>
-                                    <option value="spiral" data-price="15">سلك حلزوني (+15 ج.م)</option>
-                                    <option value="softcover" data-price="20">تجليد حراري (+20 ج.م)</option>
+                                    <option value="staple" data-price="2">تدبيس جانبي</option>
+                                    <option value="spiral" data-price="15">سلك حلزوني</option>
+                                    <option value="softcover" data-price="20">تجليد حراري</option>
                                 </select>
                             </div>
                             <div>
@@ -270,15 +269,15 @@
                                     <span>عدد الورق للنسخة:</span>
                                     <span id="calc-sheets" class="font-bold text-stone-900">10 ورقات</span>
                                 </div>
-                                <div class="flex justify-between text-stone-600">
+                                <div class="hidden">
                                     <span>تكلفة الطباعة:</span>
                                     <span id="calc-print-cost" class="font-bold text-stone-900">8.0 ج.م</span>
                                 </div>
-                                <div class="flex justify-between text-stone-600">
+                                <div class="hidden">
                                     <span>تكلفة التقفيل:</span>
                                     <span id="calc-binding-cost" class="font-bold text-stone-900">0 ج.م</span>
                                 </div>
-                                <div class="flex justify-between text-stone-600">
+                                <div class="hidden">
                                     <span>غلاف منفصل:</span>
                                     <span id="calc-cover-cost" class="font-bold text-stone-900">0 ج.م</span>
                                 </div>
@@ -326,8 +325,6 @@
                 <p class="text-stone-500 text-xs leading-relaxed">متجر ومطبعة «سطوري» لخدمات الطباعة الرقمية، الهدايا، والمنتجات الورقية الجاهزة بجودة عالية وأسعار واضحة في مصر.</p>
                 <div class="flex items-center gap-3 pt-1">
                     <a href="https://wa.me/201041402062" target="_blank" rel="noopener" class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center hover:bg-emerald-600 hover:text-white transition" title="واتساب"><i class="fa-brands fa-whatsapp text-lg"></i></a>
-                    <a href="#" class="w-9 h-9 rounded-lg bg-stone-100 text-stone-600 flex items-center justify-center hover:bg-brand-500 hover:text-white transition" title="فيسبوك"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#" class="w-9 h-9 rounded-lg bg-stone-100 text-stone-600 flex items-center justify-center hover:bg-brand-500 hover:text-white transition" title="إنستغرام"><i class="fa-brands fa-instagram"></i></a>
                 </div>
             </div>
             <div class="space-y-3">
@@ -391,6 +388,7 @@
                 </div>
                 <div><label class="block text-xs font-bold text-stone-700 mb-1">العنوان بالتفصيل <span class="text-red-500">*</span></label><input type="text" id="cust-address" required placeholder="الشارع، رقم المبنى، الدور، علامة مميزة" class="w-full bg-stone-50 border border-surface-border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></div>
                 <div class="space-y-1.5">
+                    <div id="pay-info" class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-sm font-bold text-amber-900"></div>
                     <label class="block text-xs font-bold text-stone-700">صورة إيصال التحويل (اختياري)</label>
                     <input id="receipt-file-input" type="file" accept="image/*,application/pdf" onchange="uploadReceiptFile(this)" class="w-full text-xs file:ml-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-brand-50 file:text-brand-700 file:font-bold">
                     <div id="receipt-upload-status" class="text-[11px] text-stone-500"></div>
@@ -400,6 +398,7 @@
                     <div class="flex justify-between text-stone-600"><span>تكلفة الشحن:</span><span id="co-shipping" class="font-bold text-stone-900">0 ج.م</span></div>
                     <div class="border-t border-surface-border pt-2 flex justify-between text-base font-extrabold text-brand-600"><span>الإجمالي الكلي:</span><span id="co-total">0 ج.م</span></div>
                 </div>
+                <div id="ts-box"></div>
                 <button id="submit-order-btn" type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-white py-3.5 rounded-xl font-bold text-sm shadow-lg transition flex items-center justify-center gap-2"><i class="fa-solid fa-check-circle text-lg"></i> تأكيد الطلب</button>
                 <div id="order-receipt"></div>
             </form>
@@ -504,9 +503,12 @@
         </div>
     </div>
 
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script>
         const API_BASE = 'https://sotoury-api.abdo-eid197lk.workers.dev';
+        const TURNSTILE_SITE_KEY = ''; // ضع هنا Site Key
+        let tsId = null;
         const WHATSAPP_NUMBER = '201041402062';
         const INVOICES_STORAGE_KEY = 'sotory_invoices_v1';
 
@@ -587,8 +589,8 @@
             const statusEl = document.getElementById('receipt-upload-status');
             uploadedReceiptMeta = null;
             if (!file) return;
-            if (file.size > 25 * 1024 * 1024) {
-                if (statusEl) statusEl.textContent = 'الحد الأقصى للملف 25 ميجابايت';
+            if (file.size > 20 * 1024 * 1024) {
+                if (statusEl) statusEl.textContent = 'الحد الأقصى للملف 20 ميجابايت';
                 return;
             }
             if (statusEl) statusEl.textContent = 'جاري رفع الإيصال...';
@@ -643,7 +645,7 @@
                 : disc.hasDiscount
                     ? `<div class="flex items-baseline gap-2.5 flex-wrap"><span class="text-2xl font-extrabold text-brand-600">${money(p.selling_price)}</span><span class="text-sm font-bold text-stone-400 line-through">${money(disc.compareAt)}</span></div>`
                     : `<div class="text-2xl font-extrabold text-brand-600">${money(p.selling_price)}</div>`;
-            document.getElementById('product-modal-content').innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2">${p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" class="w-full h-64 sm:h-full object-cover">` : `<div class="w-full h-64 sm:h-full bg-stone-100 flex items-center justify-center text-stone-400 font-extrabold text-xl">سطوري</div>`}<div class="p-6 space-y-4 flex flex-col justify-between"><div class="space-y-3"><div class="flex items-center gap-2 flex-wrap"><span class="inline-block bg-brand-50 text-brand-700 text-xs font-bold px-2.5 py-1 rounded-lg">${isCustom ? 'مخصص' : 'جاهز'}</span>${!isCustom && disc.hasDiscount && disc.badgeText ? `<span class="inline-block bg-red-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">${esc(disc.badgeText)}</span>` : ''}</div><h3 class="text-xl font-extrabold text-stone-900">${esc(p.name)}</h3>${modalPriceHtml}<p class="text-sm text-stone-600 leading-relaxed">${esc(p.description || '')}</p></div>${isCustom ? `<a target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('مرحباً سطوري، أرغب في طلب منتج مخصص: ' + p.name)}" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-bold text-sm text-center transition mt-4">اطلب على واتساب</a>` : `<button ${out ? 'disabled' : `onclick="addProductToCart(${Number(p.id)}); closeProductModal();"`} class="w-full bg-brand-500 hover:bg-brand-600 disabled:bg-stone-300 text-white py-3 rounded-xl font-bold text-sm transition mt-4">${out ? 'نفد المخزون' : 'أضف للسلة الآن'}</button>`}</div></div>`;
+            document.getElementById('product-modal-content').innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2">${p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" class="w-full h-64 sm:h-full object-cover">` : `<div class="w-full h-64 sm:h-full bg-stone-100 flex items-center justify-center text-stone-400 font-extrabold text-xl">سطوري</div>`}<div class="p-6 space-y-4 flex flex-col justify-between"><div class="space-y-3"><div class="flex items-center gap-2 flex-wrap"><span class="inline-block bg-brand-50 text-brand-700 text-xs font-bold px-2.5 py-1 rounded-lg">${isCustom ? 'مخصص' : 'جاهز'}</span>${!isCustom && disc.hasDiscount && disc.badgeText ? `<span class="inline-block bg-red-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">${esc(disc.badgeText)}</span>` : ''}</div><h3 class="text-xl font-extrabold text-stone-900">${esc(p.name)}</h3>${modalPriceHtml}<p class="text-sm text-stone-600 leading-relaxed">${esc(p.description || '')}</p>${!isCustom && p.colors?.length ? `<select id="modal-color" class="w-full bg-stone-50 border border-surface-border rounded-xl px-3 py-2.5 text-sm font-semibold">${p.colors.map((c) => `<option value="${Number(c.id)}">${esc(c.color_name)}</option>`).join('')}</select>` : ''}</div>${isCustom ? `<a target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('مرحباً سطوري، أرغب في طلب منتج مخصص: ' + p.name)}" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-bold text-sm text-center transition mt-4">اطلب على واتساب</a>` : `<button ${out ? 'disabled' : `onclick="const c = document.getElementById('modal-color')?.value; addProductToCart(${Number(p.id)}, c); closeProductModal();"`} class="w-full bg-brand-500 hover:bg-brand-600 disabled:bg-stone-300 text-white py-3 rounded-xl font-bold text-sm transition mt-4">${out ? 'نفد المخزون' : 'أضف للسلة الآن'}</button>`}</div></div>`;
             const m = document.getElementById('product-modal'); m.classList.remove('hidden'); m.classList.add('flex');
         }
 
@@ -672,8 +674,8 @@
 
         async function uploadFileToTelegram(file) {
             if (!file) return null;
-            if (file.size > 25 * 1024 * 1024) {
-                throw new Error('الحد الأقصى للملف 25 ميجابايت');
+            if (file.size > 20 * 1024 * 1024) {
+                throw new Error('الحد الأقصى للملف 20 ميجابايت');
             }
             const fd = new FormData();
             fd.append('file', file);
@@ -714,7 +716,7 @@
             document.getElementById('calc-binding-cost').textContent = `${s.bindingCost} ج.م`;
             document.getElementById('calc-cover-cost').textContent = `${s.coverCost} ج.م`;
             document.getElementById('calc-copies').textContent = s.copies;
-            document.getElementById('calc-total').textContent = `${s.fallbackTotal} ج.م`;
+            document.getElementById('calc-total').textContent = 'جاري الحساب…';
             quoteData = { ...s.apiSpec, total_price: s.fallbackTotal };
             clearTimeout(quoteTimer);
             const seq = ++quoteSeq;
@@ -733,6 +735,7 @@
         async function addPrintJobToCart() {
             const s = printSpec();
             const btn = document.getElementById('add-print-btn');
+            if (!printFileObj) return showToast('اختر ملف الطباعة PDF أولاً', true);
             const statusEl = document.getElementById('upload-status-text');
             let uploadedMain = null;
             let uploadedCover = null;
@@ -753,15 +756,24 @@
                 }
             } catch (err) {
                 statusEl.textContent = err.message || 'تعذر رفع الملف تلقائياً';
-                showToast(err.message || 'تعذر رفع الملف، يمكنك إرساله على واتساب', true);
+                showToast(err.message || 'تعذر رفع الملف، حاول مرة أخرى', true);
+                btn.disabled = false;
+                return;
             } finally {
                 btn.disabled = false;
             }
 
             const fileLabel = uploadedMain?.file_name || printFileObj?.name || document.getElementById('main-file-name').textContent;
-            const totalPrice = Number(quoteData?.total_price || s.fallbackTotal);
+            let quote;
+            try {
+                const r = await fetch(`${API_BASE}/api/public/print-quote`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(s.apiSpec) });
+                if (!r.ok) throw new Error();
+                quote = await r.json();
+            } catch { return showToast('تعذر حساب السعر، حاول مرة أخرى', true); }
+            const totalPrice = Number(quote.total_price);
             const meta = {
-                ...(quoteData || s.apiSpec),
+                ...s.apiSpec,
+                ...quote,
                 ...(uploadedMain?.file_id ? { print_file_id: uploadedMain.file_id, print_file_name: uploadedMain.file_name } : {}),
                 ...(uploadedCover?.file_id ? { cover_file_id: uploadedCover.file_id, cover_file_name: uploadedCover.file_name } : {}),
             };
@@ -775,19 +787,28 @@
             saveAndRenderCart(); showToast('تمت إضافة طلب الطباعة إلى السلة'); openCartDrawer();
         }
 
-        function addProductToCart(id) {
+        const stockFor = (p, colorId) => {
+            const c = (p?.colors || []).find((x) => Number(x.id) === Number(colorId));
+            return Math.min(200, Number(p?.total_qty || 0), c ? Number(c.qty) : 200);
+        };
+
+        function addProductToCart(id, colorId) {
             const p = productById(id); if (!p || Number(p.total_qty) <= 0) return;
-            const ex = cart.find((i) => i.type === 'product' && Number(i.product_id) === Number(id));
-            if (ex) { if (ex.qty >= Number(p.total_qty)) return showToast('وصلت للحد المتاح في المخزون', true); ex.qty += 1; }
-            else cart.push({ uid: 'prod-' + id, type: 'product', product_id: Number(id), name: p.name, details: 'منتج جاهز', price: Number(p.selling_price), qty: 1 });
+            const color = (p.colors || []).find((c) => Number(c.id) === Number(colorId));
+            if (p.colors?.length && !color) { openProductModal(id); return showToast('اختر اللون أولاً', true); }
+            const uid = `prod-${id}-${color ? color.id : 0}`;
+            const ex = cart.find((i) => i.uid === uid);
+            const inCart = cart.filter((i) => Number(i.product_id) === Number(id)).reduce((a, i) => a + i.qty, 0);
+            if (inCart >= Number(p.total_qty) || (ex && ex.qty >= stockFor(p, colorId))) return showToast('وصلت للحد المتاح في المخزون', true);
+            if (ex) ex.qty += 1;
+            else cart.push({ uid, type: 'product', product_id: Number(id), color_id: color ? color.id : null, name: p.name, details: color ? `اللون: ${color.color_name}` : 'منتج جاهز', price: Number(p.selling_price), qty: 1 });
             saveAndRenderCart(); showToast(`تمت إضافة "${p.name}" للسلة`);
         }
 
         function updateQty(uid, delta) {
             const item = cart.find((i) => i.uid === uid); if (!item || item.type !== 'product') return;
-            const max = Math.min(200, Number(productById(item.product_id)?.total_qty ?? 200));
             const next = item.qty + delta;
-            if (next > max) return showToast('دي كل الكمية المتاحة', true);
+            if (delta > 0 && next > stockFor(productById(item.product_id), item.color_id)) return showToast('دي كل الكمية المتاحة', true);
             if (next <= 0) cart = cart.filter((i) => i.uid !== uid); else item.qty = next;
             saveAndRenderCart();
         }
@@ -807,7 +828,9 @@
             c.innerHTML = cart.map((item) => `<div class="bg-stone-50 rounded-2xl border border-surface-border p-3.5 space-y-2.5"><div class="flex justify-between items-start gap-2"><div><h4 class="font-bold text-stone-900 text-sm">${esc(item.name)}</h4><p class="text-[11px] text-stone-500 mt-0.5">${esc(item.details || '')}</p></div><button onclick="removeItem('${esc(item.uid)}')" class="text-stone-400 hover:text-red-500 p-1 transition" title="حذف"><i class="fa-solid fa-trash-can text-sm"></i></button></div><div class="flex items-center justify-between pt-1">${item.type === 'product' ? `<div class="flex items-center gap-2 bg-white border border-surface-border rounded-lg p-1"><button onclick="updateQty('${esc(item.uid)}', 1)" class="w-6 h-6 rounded bg-stone-100 hover:bg-stone-200 font-bold text-xs flex items-center justify-center">+</button><span class="text-xs font-extrabold px-2">${item.qty}</span><button onclick="updateQty('${esc(item.uid)}', -1)" class="w-6 h-6 rounded bg-stone-100 hover:bg-stone-200 font-bold text-xs flex items-center justify-center">-</button></div>` : `<span class="text-xs font-bold text-stone-500">طباعة مخصصة</span>`}<div class="font-extrabold text-brand-600 text-sm">${money(Number(item.price) * Number(item.qty || 1))}</div></div></div>`).join('');
         }
 
-        function openCheckoutModal() { closeCartDrawer(); document.getElementById('order-receipt').innerHTML = ''; updateCheckoutTotal(); const m = document.getElementById('checkout-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+        function openCheckoutModal() { closeCartDrawer(); document.getElementById('order-receipt').innerHTML = ''; updateCheckoutTotal(); const m = document.getElementById('checkout-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+            if (TURNSTILE_SITE_KEY && window.turnstile && tsId === null) tsId = turnstile.render('#ts-box', { sitekey: TURNSTILE_SITE_KEY });
+        }
         function updateCheckoutTotal() {
             const subtotal = cart.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
             const shipping = Number(document.getElementById('cust-gov').selectedOptions[0]?.dataset.shipping || 0);
@@ -823,7 +846,7 @@
             const address = document.getElementById('cust-address').value.trim();
             if (!name || !/^(\+?20|0)1[0125]\d{8}$/.test(phone)) return showToast('أدخل الاسم ورقم موبايل مصري صحيح', true);
             if (!gov || !address) return showToast('اختر المحافظة واكتب العنوان', true);
-            const itemsPayload = cart.map((i) => i.type === 'print' ? { type: 'print', ...(i.print_meta || {}) } : { type: 'product', product_id: i.product_id, qty: i.qty });
+            const itemsPayload = cart.map((i) => i.type === 'print' ? { type: 'print', ...(i.print_meta || {}) } : { type: 'product', product_id: i.product_id, color_id: i.color_id, qty: i.qty });
             idempotencyKey = idempotencyKey || 'web-' + crypto.randomUUID();
             const btn = document.getElementById('submit-order-btn'); btn.disabled = true;
             try {
@@ -833,6 +856,7 @@
                     governorate: gov,
                     address_details: address,
                     items: itemsPayload,
+                    turnstile_token: tsId === null ? '' : turnstile.getResponse(tsId),
                     ...(uploadedReceiptMeta ? { receipt_file_id: uploadedReceiptMeta.file_id, receipt_file_name: uploadedReceiptMeta.file_name } : {}),
                 };
                 const res = await fetch(`${API_BASE}/api/public/orders`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey }, body: JSON.stringify(payload) });
@@ -864,7 +888,7 @@
                 const waText = `طلب رقم ${data.order_number}\nالاسم: ${name}\nالمحافظة: ${gov}\nالأصناف: ${summary}\nالإجمالي: ${money(data.total_amount)}\nمرفق إيصال التحويل.`;
                 document.getElementById('order-receipt').innerHTML = `<div class="mt-3 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2 text-sm"><div class="font-extrabold text-emerald-900">تم تسجيل طلبك رقم ${esc(data.order_number)}</div><div class="text-emerald-800">الإجمالي: <b>${money(data.total_amount)}</b> — تم استلام ملفاتك وبيانات طلبك.</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><button type="button" onclick="openInvoiceModal()" class="bg-stone-900 hover:bg-stone-800 text-white py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2"><i class="fa-solid fa-file-invoice"></i> عرض / حفظ الفاتورة PDF</button><a target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}" class="bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-base"></i> إرسال الإيصال على واتساب</a></div></div>`;
                 showToast('تم تسجيل الطلب بنجاح');
-            } catch (err) { showToast(err.message || 'تعذر إتمام الطلب', true); } finally { btn.disabled = false; }
+            } catch (err) { showToast(err.message || 'تعذر إتمام الطلب', true); } finally { btn.disabled = false; if (tsId !== null) turnstile.reset(tsId); }
         }
 
         async function loadCatalog() {
@@ -874,7 +898,8 @@
                 if (catalog.brand) document.getElementById('brand-name').textContent = catalog.brand;
                 if (catalog.slogan) document.getElementById('brand-slogan').textContent = catalog.slogan;
                 document.getElementById('cust-gov').innerHTML = `<option value="" data-shipping="0">اختر المحافظة</option>` + (catalog.shipping || []).map((s) => `<option value="${esc(s.governorate)}" data-shipping="${Number(s.cost)}">${esc(s.governorate)} (${money(s.cost)})</option>`).join('');
-                cart = cart.filter((i) => { if (i.type !== 'product') return true; const p = productById(i.product_id); if (!p || Number(p.total_qty) <= 0) return false; i.price = Number(p.selling_price); i.qty = Math.min(Number(i.qty || 1), Number(p.total_qty)); return true; });
+                cart = cart.filter((i) => { if (i.type !== 'product') return true; const p = productById(i.product_id); if (!p || Number(p.total_qty) <= 0 || (p.colors?.length && !p.colors.some((c) => Number(c.id) === Number(i.color_id)))) return false; i.price = Number(p.selling_price); i.qty = Math.min(Number(i.qty || 1), Number(p.total_qty)); return true; });
+                if (catalog.payment) document.getElementById('pay-info').textContent = `حوّل الإجمالي على ${catalog.payment.number} (${catalog.payment.channels.join(' أو ')})`;
                 renderCategories(); renderProducts(); saveAndRenderCart(); updateCheckoutTotal();
             } catch {
                 document.getElementById('products-grid').innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-surface-border p-10 text-center text-stone-500">تعذر تحميل المنتجات حالياً. <button onclick="loadCatalog()" class="mr-2 underline font-bold text-brand-600">إعادة المحاولة</button></div>`;
@@ -884,7 +909,7 @@
         const policiesData = {
             shipping: { title: 'سياسة الشحن والتوصيل', body: 'يتم تجهيز الطلبات خلال 24 ساعة عمل بعد تأكيد الدفع، وتختلف مدة التوصيل حسب المحافظة وتظهر تكلفة الشحن بوضوح قبل إتمام الطلب.' },
             returns: { title: 'سياسة الاستبدال والاسترجاع', body: 'يمكن استبدال أو استرجاع المنتجات الجاهزة خلال 14 يوماً بحالتها الأصلية، بينما تُراجع المطبوعات المخصصة في حال وجود خطأ فني في التنفيذ.' },
-            privacy: { title: 'سياسة الخصوصية وحماية الملفات', body: 'تُستخدم ملفات الطباعة والصور لتنفيذ طلبك فقط ويتم حذفها بعد إتمام التسليم.' },
+            privacy: { title: 'سياسة الخصوصية وحماية الملفات', body: 'تُستخدم ملفات الطباعة والصور لتنفيذ طلبك فقط ويمكنك طلب حذفها بعد استلام طلبك.' },
         };
 
         function openPolicyModal(key) { const p = policiesData[key]; if (!p) return; document.getElementById('policy-title').textContent = p.title; document.getElementById('policy-body').textContent = p.body; const m = document.getElementById('policy-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
