@@ -161,7 +161,7 @@
                     <p class="text-sm text-stone-500 mt-1">حدد مواصفات طباعة ملفاتك وسيتم حساب التكلفة التفصيلية تلقائياً</p>
                 </div>
                 <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full self-start sm:self-auto">
-                    <i class="fa-solid fa-shield-halved ml-1"></i> ملفاتك تُحذف بعد الطباعة لحماية خصوصيتك
+                    <i class="fa-solid fa-shield-halved ml-1"></i> ملفاتك تُحفظ بأمان لمراجعة وتنفيذ طلبك
                 </span>
             </div>
 
@@ -178,7 +178,7 @@
                                     <span class="bg-stone-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg shrink-0">اختر ملف</span>
                                     <input type="file" id="main-file-input" accept="application/pdf,.pdf,.doc,.docx,.ppt,.pptx" class="hidden" onchange="readPdfFile(this.files[0])">
                                 </label>
-                                <p class="text-[11px] text-stone-400 mt-1.5">الصيغ المدعومة: PDF (حد أقصى 50MB). تأكد من ترك هوامش مناسبة.</p>
+                                <p id="upload-status-text" class="text-[11px] text-stone-400 mt-1.5">الصيغ المدعومة: PDF (حد أقصى 25MB للرفع المباشر). تأكد من ترك هوامش مناسبة.</p>
                             </div>
 
                             <div>
@@ -241,7 +241,7 @@
 
                         <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-800 flex items-start gap-2.5">
                             <i class="fa-solid fa-circle-info mt-0.5 text-amber-600 text-sm"></i>
-                            <p>بعد تأكيد الطلب من السلة، سيتم إرسال تفاصيل الفاتورة ورابط واتساب مباشر لإرفاق ملف الطباعة الفعلي ومراجعته قبل التنفيذ.</p>
+                            <p>يتم رفع ملف الطباعة تلقائياً عند إضافته للسلة ليصل فريق سطوري، وبعد تأكيد الطلب يمكنك إرسال إيصال التحويل على واتساب.</p>
                         </div>
                     </div>
 
@@ -403,6 +403,8 @@
         let catalog = { categories: [], products: [], shipping: [] };
         let activeCategory = 'all';
         let cart = [];
+        let printFileObj = null;
+        let coverFileObj = null;
         let hasCoverFile = false;
         let quoteData = null;
         let quoteSeq = 0;
@@ -462,14 +464,17 @@
 
         function handleCoverSelect(input) {
             const label = document.getElementById('cover-file-name');
-            hasCoverFile = Boolean(input.files?.[0]);
-            label.textContent = hasCoverFile ? input.files[0].name : 'بدون غلاف مرفق';
+            coverFileObj = input.files?.[0] || null;
+            hasCoverFile = Boolean(coverFileObj);
+            label.textContent = hasCoverFile ? coverFileObj.name : 'بدون غلاف مرفق';
             calculatePrintPrice();
         }
 
         async function readPdfFile(file) {
             if (!file) return;
+            printFileObj = file;
             document.getElementById('main-file-name').textContent = file.name;
+            document.getElementById('upload-status-text').textContent = 'جاهز للرفع عند الإضافة للسلة…';
             try {
                 const lib = window.pdfjsLib;
                 lib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -478,6 +483,21 @@
                 showToast(`تم قراءة الملف (${doc.numPages} صفحة)`);
             } catch { showToast('تعذر قراءة الملف تلقائياً، يمكنك إدخال عدد الصفحات يدوياً', true); }
             calculatePrintPrice();
+        }
+
+        async function uploadFileToTelegram(file) {
+            if (!file) return null;
+            if (file.size > 25 * 1024 * 1024) {
+                throw new Error('الحد الأقصى للملف 25 ميجابايت');
+            }
+            const fd = new FormData();
+            fd.append('file', file);
+            const res = await fetch(`${API_BASE}/api/public/uploads`, { method: 'POST', body: fd });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.ok || !data.file_id) {
+                throw new Error(data.error || 'تعذر رفع الملف');
+            }
+            return data; // { ok, file_id, file_name, file_size }
         }
 
         function printSpec() {
@@ -525,15 +545,47 @@
             }, 350);
         }
 
-        function addPrintJobToCart() {
+        async function addPrintJobToCart() {
             const s = printSpec();
-            const fileLabel = document.getElementById('main-file-name').textContent;
+            const btn = document.getElementById('add-print-btn');
+            const statusEl = document.getElementById('upload-status-text');
+            let uploadedMain = null;
+            let uploadedCover = null;
+
+            btn.disabled = true;
+            try {
+                if (printFileObj) {
+                    statusEl.textContent = 'جاري رفع ملف الطباعة…';
+                    uploadedMain = await uploadFileToTelegram(printFileObj);
+                }
+                if (coverFileObj) {
+                    statusEl.textContent = 'جاري رفع الغلاف…';
+                    uploadedCover = await uploadFileToTelegram(coverFileObj);
+                }
+                if (uploadedMain) {
+                    statusEl.textContent = `تم رفع الملف: ${uploadedMain.file_name}`;
+                    showToast('تم رفع ملف الطباعة بنجاح');
+                }
+            } catch (err) {
+                statusEl.textContent = err.message || 'تعذر رفع الملف تلقائياً';
+                showToast(err.message || 'تعذر رفع الملف، يمكنك إرساله على واتساب', true);
+            } finally {
+                btn.disabled = false;
+            }
+
+            const fileLabel = uploadedMain?.file_name || printFileObj?.name || document.getElementById('main-file-name').textContent;
             const totalPrice = Number(quoteData?.total_price || s.fallbackTotal);
+            const meta = {
+                ...(quoteData || s.apiSpec),
+                ...(uploadedMain?.file_id ? { print_file_id: uploadedMain.file_id, print_file_name: uploadedMain.file_name } : {}),
+                ...(uploadedCover?.file_id ? { cover_file_id: uploadedCover.file_id, cover_file_name: uploadedCover.file_name } : {}),
+            };
+
             cart.push({
                 uid: 'print-' + Date.now(), type: 'print',
                 name: `طباعة ملف ${s.apiSpec.paper_size}${fileLabel !== 'لم يتم اختيار ملف' ? ` (${fileLabel})` : ''}`,
-                details: `${s.apiSpec.pdf_pages} صفحة | ${s.apiSpec.print_type === 'color' ? 'ألوان' : 'أبيض وأسود'} | ${s.apiSpec.sides === 'double' ? 'وش وظهر' : 'وجه واحد'} | تقفيل: ${s.apiSpec.binding_type}`,
-                price: totalPrice, qty: 1, print_meta: quoteData || s.apiSpec,
+                details: `${s.apiSpec.pdf_pages} صفحة | ${s.apiSpec.print_type === 'color' ? 'ألوان' : 'أبيض وأسود'} | ${s.apiSpec.sides === 'double' ? 'وش وظهر' : 'وجه واحد'} | تقفيل: ${s.apiSpec.binding_type}${uploadedMain?.file_id ? ' | مرفوع' : ''}`,
+                price: totalPrice, qty: 1, print_meta: meta,
             });
             saveAndRenderCart(); showToast('تمت إضافة طلب الطباعة إلى السلة'); openCartDrawer();
         }
@@ -594,8 +646,8 @@
                 const data = await res.json(); if (!res.ok) throw new Error(data.error || 'تعذر تسجيل الطلب');
                 const summary = cart.map((i) => `${i.name} × ${i.qty}`).join('، ');
                 cart = []; saveAndRenderCart();
-                const waText = `طلب رقم ${data.order_number}\nالاسم: ${name}\nالمحافظة: ${gov}\nالأصناف: ${summary}\nالإجمالي: ${money(data.total_amount)}\nمرفق إيصال التحويل وملفات الطباعة إن وجدت.`;
-                document.getElementById('order-receipt').innerHTML = `<div class="mt-3 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2 text-sm"><div class="font-extrabold text-emerald-900">تم تسجيل طلبك رقم ${esc(data.order_number)}</div><div class="text-emerald-800">الإجمالي: <b>${money(data.total_amount)}</b> — سيتم إرسال رسالة بالتفاصيل على واتساب.</div><a target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}" class="w-full mt-2 bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-base"></i> إرسال الإيصال / الملفات على واتساب</a></div>`;
+                const waText = `طلب رقم ${data.order_number}\nالاسم: ${name}\nالمحافظة: ${gov}\nالأصناف: ${summary}\nالإجمالي: ${money(data.total_amount)}\nمرفق إيصال التحويل.`;
+                document.getElementById('order-receipt').innerHTML = `<div class="mt-3 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2 text-sm"><div class="font-extrabold text-emerald-900">تم تسجيل طلبك رقم ${esc(data.order_number)}</div><div class="text-emerald-800">الإجمالي: <b>${money(data.total_amount)}</b> — تم استلام ملفاتك وبيانات طلبك.</div><a target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}" class="w-full mt-2 bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-base"></i> إرسال الإيصال على واتساب</a></div>`;
                 showToast('تم تسجيل الطلب بنجاح');
             } catch (err) { showToast(err.message || 'تعذر إتمام الطلب', true); } finally { btn.disabled = false; }
         }
