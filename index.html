@@ -33,6 +33,19 @@
             from { opacity: 0; transform: scale(0.96) translateY(8px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
+        @media print {
+            body * { visibility: hidden; }
+            #customer-invoice-print, #customer-invoice-print * { visibility: visible; }
+            #customer-invoice-print {
+                position: fixed;
+                inset: 0;
+                width: 100%;
+                background: #fff;
+                padding: 20px;
+                box-shadow: none;
+            }
+            .no-print { display: none !important; }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -42,9 +55,9 @@
         <span id="toast-message">تمت العملية بنجاح</span>
     </div>
 
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-surface-border shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-            <a href="#" class="flex items-center gap-3 group shrink-0">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-surface-border shadow-sm overflow-x-clip">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <a href="#" class="flex items-center gap-3 group shrink-0 whitespace-nowrap">
                 <div class="w-10 h-10 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-600 shadow-sm group-hover:scale-105 transition">
                     <i class="fa-solid fa-feather-pointed text-lg"></i>
                 </div>
@@ -54,24 +67,24 @@
                 </div>
             </a>
 
-            <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-stone-700">
+            <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-stone-700 whitespace-nowrap">
                 <a href="#products" class="hover:text-brand-600 transition py-2">المنتجات الجاهزة</a>
                 <a href="#print-calculator" class="hover:text-brand-600 transition py-2">اطبع ملفك</a>
                 <a href="#how-it-works" class="hover:text-brand-600 transition py-2">كيف نطلب؟</a>
                 <a href="#policies" class="hover:text-brand-600 transition py-2">الشحن والسياسات</a>
             </nav>
 
-            <div class="... flex items-center gap-2 shrink-0">
-                <button onclick="openCartDrawer()" class="relative bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 shadow-sm transition active:scale-95">
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="openTrackModal()" class="px-3 py-2 rounded-xl border border-surface-border bg-white hover:bg-brand-50 text-xs font-bold text-stone-800 flex items-center gap-1.5 shrink-0 whitespace-nowrap transition">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span class="hidden sm:inline">تتبع طلبك</span>
+                </button>
+                <button type="button" onclick="openCartDrawer()" class="relative bg-brand-500 hover:bg-brand-600 text-white px-3.5 py-2 rounded-xl text-sm font-bold flex items-center gap-2 shadow-sm transition active:scale-95 shrink-0 whitespace-nowrap">
                     <i class="fa-solid fa-cart-shopping"></i>
                     <span class="hidden sm:inline">السلة</span>
-                    <button type="button" onclick="openTrackModal()" class="px-3 py-2 rounded-xl border border-surface-border bg-white hover:bg-brand-50 text-xs font-bold text-stone-800 flex items-center gap-1.5 shrink-0 whitespace-nowrap">
-                      <i class="fa-solid fa-magnifying-glass"></i>
-                      <span class="hidden sm:inline">تتبع طلبك</span>
-                    </button>
                     <span id="cart-count-badge" class="bg-white text-brand-600 text-xs font-extrabold px-2 py-0.5 rounded-full min-w-[22px] text-center">0</span>
                 </button>
-                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl border border-surface-border text-stone-700 hover:bg-stone-50" aria-label="القائمة">
+                <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl border border-surface-border text-stone-700 hover:bg-stone-50 shrink-0" aria-label="القائمة">
                     <i class="fa-solid fa-bars text-lg"></i>
                 </button>
             </div>
@@ -377,6 +390,11 @@
                     <div><label class="block text-xs font-bold text-stone-700 mb-1">المحافظة <span class="text-red-500">*</span></label><select id="cust-gov" onchange="updateCheckoutTotal()" required class="w-full bg-stone-50 border border-surface-border rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500"></select></div>
                 </div>
                 <div><label class="block text-xs font-bold text-stone-700 mb-1">العنوان بالتفصيل <span class="text-red-500">*</span></label><input type="text" id="cust-address" required placeholder="الشارع، رقم المبنى، الدور، علامة مميزة" class="w-full bg-stone-50 border border-surface-border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></div>
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-bold text-stone-700">صورة إيصال التحويل (اختياري)</label>
+                    <input id="receipt-file-input" type="file" accept="image/*,application/pdf" onchange="uploadReceiptFile(this)" class="w-full text-xs file:ml-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-brand-50 file:text-brand-700 file:font-bold">
+                    <div id="receipt-upload-status" class="text-[11px] text-stone-500"></div>
+                </div>
                 <div class="bg-stone-50 rounded-2xl border border-surface-border p-4 space-y-2 text-sm">
                     <div class="flex justify-between text-stone-600"><span>إجمالي المنتجات والطباعة:</span><span id="co-subtotal" class="font-bold text-stone-900">0 ج.م</span></div>
                     <div class="flex justify-between text-stone-600"><span>تكلفة الشحن:</span><span id="co-shipping" class="font-bold text-stone-900">0 ج.م</span></div>
@@ -398,6 +416,7 @@
             <button onclick="closePolicyModal()" class="w-full bg-stone-100 hover:bg-stone-200 text-stone-800 py-2.5 rounded-xl font-bold text-sm">حسناً</button>
         </div>
     </div>
+
     <div id="invoice-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
         <div id="customer-invoice-print" class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl modal-enter max-h-[92vh] overflow-y-auto space-y-5 text-stone-800">
             <div class="flex flex-wrap items-center justify-between gap-4 bg-brand-50 border border-brand-100 rounded-2xl p-4">
@@ -459,10 +478,37 @@
             </div>
         </div>
     </div>
+
+    <div id="track-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-stone-800">
+            <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-lg text-stone-900">تتبع حالة طلبك</h3>
+                <button type="button" onclick="closeTrackModal()" class="text-stone-400 hover:text-stone-700 text-xl font-bold">×</button>
+            </div>
+
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-stone-600 mb-1">رقم الطلب</label>
+                    <input id="track-order-num" type="text" placeholder="مثال: ST-W477807" class="w-full px-3.5 py-2.5 rounded-xl border border-surface-border text-sm uppercase" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-stone-600 mb-1">آخر 4 أرقام من الموبايل</label>
+                    <input id="track-phone-last4" type="text" inputmode="numeric" maxlength="4" placeholder="4419" class="w-full px-3.5 py-2.5 rounded-xl border border-surface-border text-sm" />
+                </div>
+                <button id="btn-track-order" type="button" onclick="trackOrder()" class="w-full bg-brand-500 hover:bg-brand-600 text-white py-2.5 rounded-xl text-sm font-bold">
+                    بحث عن الطلب
+                </button>
+            </div>
+
+            <div id="track-result" class="hidden rounded-2xl border border-surface-border bg-stone-50 p-4 text-sm space-y-2"></div>
+        </div>
+    </div>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script>
         const API_BASE = 'https://sotoury-api.abdo-eid197lk.workers.dev';
         const WHATSAPP_NUMBER = '201041402062';
+        const INVOICES_STORAGE_KEY = 'sotory_invoices_v1';
 
         let catalog = { categories: [], products: [], shipping: [] };
         let activeCategory = 'all';
@@ -474,6 +520,8 @@
         let quoteSeq = 0;
         let quoteTimer = null;
         let idempotencyKey = null;
+        let lastOrderReceipt = null;
+        let uploadedReceiptMeta = null;
 
         try { cart = JSON.parse(localStorage.getItem('sotory_cart')) || []; } catch {}
 
@@ -497,6 +545,58 @@
         function closeProductModal() { const m = document.getElementById('product-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
         function closeCheckoutModal() { const m = document.getElementById('checkout-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
         function closePolicyModal() { const m = document.getElementById('policy-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+        function saveInvoiceToLocal(receipt) {
+            try {
+                const list = JSON.parse(localStorage.getItem(INVOICES_STORAGE_KEY) || '[]').filter(
+                    (x) => x.order_number !== receipt.order_number
+                );
+                list.unshift({ ...receipt, saved_at: new Date().toLocaleDateString('ar-EG') });
+                localStorage.setItem(INVOICES_STORAGE_KEY, JSON.stringify(list.slice(0, 5)));
+            } catch {}
+        }
+
+        function getSavedInvoice(orderNumber) {
+            try {
+                const list = JSON.parse(localStorage.getItem(INVOICES_STORAGE_KEY) || '[]');
+                return list.find((x) => String(x.order_number).toUpperCase() === String(orderNumber).toUpperCase()) || null;
+            } catch {
+                return null;
+            }
+        }
+
+        function openSavedInvoiceByOrder(orderNumber) {
+            const inv = getSavedInvoice(orderNumber);
+            if (!inv) return showToast('الفاتورة غير محفوظة على هذا الجهاز', true);
+            lastOrderReceipt = inv;
+            closeTrackModal();
+            openInvoiceModal();
+        }
+
+        async function uploadReceiptFile(input) {
+            const file = input?.files?.[0];
+            const statusEl = document.getElementById('receipt-upload-status');
+            uploadedReceiptMeta = null;
+            if (!file) return;
+            if (file.size > 25 * 1024 * 1024) {
+                if (statusEl) statusEl.textContent = 'الحد الأقصى للملف 25 ميجابايت';
+                return;
+            }
+            if (statusEl) statusEl.textContent = 'جاري رفع الإيصال...';
+            try {
+                const fd = new FormData();
+                fd.append('file', file);
+                const res = await fetch(`${API_BASE}/api/public/uploads`, { method: 'POST', body: fd });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.file_id) throw new Error(data.error || 'تعذر رفع الإيصال');
+                uploadedReceiptMeta = { file_id: data.file_id, file_name: data.file_name || file.name };
+                if (statusEl) statusEl.textContent = `تم إرفاق الإيصال: ${uploadedReceiptMeta.file_name}`;
+                showToast('تم رفع إيصال التحويل بنجاح');
+            } catch (e) {
+                if (statusEl) statusEl.textContent = e.message || 'فشل رفع الإيصال';
+                showToast(e.message || 'تعذر رفع الإيصال', true);
+            }
+        }
 
         function renderCategories() {
             const list = [{ id: 'all', name: 'الكل' }, ...(catalog.categories || [])];
@@ -561,7 +661,7 @@
             if (!res.ok || !data.ok || !data.file_id) {
                 throw new Error(data.error || 'تعذر رفع الملف');
             }
-            return data; // { ok, file_id, file_name, file_size }
+            return data;
         }
 
         function printSpec() {
@@ -706,11 +806,25 @@
             idempotencyKey = idempotencyKey || 'web-' + crypto.randomUUID();
             const btn = document.getElementById('submit-order-btn'); btn.disabled = true;
             try {
-                const res = await fetch(`${API_BASE}/api/public/orders`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey }, body: JSON.stringify({ customer_name: name, customer_phone: phone, governorate: gov, address_details: address, items: itemsPayload }) });
+                const payload = {
+                    customer_name: name,
+                    customer_phone: phone,
+                    governorate: gov,
+                    address_details: address,
+                    items: itemsPayload,
+                    ...(uploadedReceiptMeta ? { receipt_file_id: uploadedReceiptMeta.file_id, receipt_file_name: uploadedReceiptMeta.file_name } : {}),
+                };
+                const res = await fetch(`${API_BASE}/api/public/orders`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey }, body: JSON.stringify(payload) });
                 const data = await res.json(); if (!res.ok) throw new Error(data.error || 'تعذر تسجيل الطلب');
-const cartSnapshot = [...cart];
+                const cartSnapshot = [...cart];
                 const summary = cartSnapshot.map((i) => `${i.name} × ${i.qty}`).join('، ');
                 cart = []; saveAndRenderCart();
+                uploadedReceiptMeta = null;
+                const recInput = document.getElementById('receipt-file-input');
+                if (recInput) recInput.value = '';
+                const recStatus = document.getElementById('receipt-upload-status');
+                if (recStatus) recStatus.textContent = '';
+
                 const subtotal = cartSnapshot.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
                 const shipping = Math.max(0, Number(data.total_amount || 0) - subtotal);
                 lastOrderReceipt = {
@@ -724,6 +838,8 @@ const cartSnapshot = [...cart];
                     address_details: address,
                     items: cartSnapshot,
                 };
+                saveInvoiceToLocal(lastOrderReceipt);
+
                 const waText = `طلب رقم ${data.order_number}\nالاسم: ${name}\nالمحافظة: ${gov}\nالأصناف: ${summary}\nالإجمالي: ${money(data.total_amount)}\nمرفق إيصال التحويل.`;
                 document.getElementById('order-receipt').innerHTML = `<div class="mt-3 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2 text-sm"><div class="font-extrabold text-emerald-900">تم تسجيل طلبك رقم ${esc(data.order_number)}</div><div class="text-emerald-800">الإجمالي: <b>${money(data.total_amount)}</b> — تم استلام ملفاتك وبيانات طلبك.</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><button type="button" onclick="openInvoiceModal()" class="bg-stone-900 hover:bg-stone-800 text-white py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2"><i class="fa-solid fa-file-invoice"></i> عرض / حفظ الفاتورة PDF</button><a target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}" class="bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-base"></i> إرسال الإيصال على واتساب</a></div></div>`;
                 showToast('تم تسجيل الطلب بنجاح');
@@ -751,16 +867,17 @@ const cartSnapshot = [...cart];
         };
 
         function openPolicyModal(key) { const p = policiesData[key]; if (!p) return; document.getElementById('policy-title').textContent = p.title; document.getElementById('policy-body').textContent = p.body; const m = document.getElementById('policy-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+
         function openInvoiceModal() {
             if (!lastOrderReceipt) return;
             const r = lastOrderReceipt;
             document.getElementById('inv-number').textContent = r.order_number;
-            document.getElementById('inv-date').textContent = new Date().toLocaleDateString('ar-EG');
+            document.getElementById('inv-date').textContent = r.saved_at || new Date().toLocaleDateString('ar-EG');
             document.getElementById('inv-name').textContent = r.customer_name;
             document.getElementById('inv-phone').textContent = r.customer_phone;
             document.getElementById('inv-gov').textContent = r.governorate;
             document.getElementById('inv-address').textContent = r.address_details;
-            document.getElementById('inv-items-body').innerHTML = r.items.map((it) => `
+            document.getElementById('inv-items-body').innerHTML = (r.items || []).map((it) => `
                 <tr>
                     <td class="py-2.5 px-3 font-bold text-stone-900">${esc(it.name)}<div class="text-[11px] text-stone-500 font-normal">${esc(it.details || '')}</div></td>
                     <td class="py-2.5 px-3 text-center">${Number(it.qty || 1)}</td>
@@ -780,96 +897,76 @@ const cartSnapshot = [...cart];
             m.classList.add('hidden');
             m.classList.remove('flex');
         }
+
+        const TRACK_API_BASE = API_BASE;
+        const TRACK_STATUS_LABELS = {
+            pending_payment_review: 'بانتظار مراجعة التحويل',
+            confirmed: 'تم التأكيد وجارٍ التنفيذ',
+            cancelled: 'ملغي',
+        };
+
+        function openTrackModal() {
+            const m = document.getElementById('track-modal');
+            if (!m) return;
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeTrackModal() {
+            const m = document.getElementById('track-modal');
+            if (!m) return;
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        async function trackOrder() {
+            const orderNumber = (document.getElementById('track-order-num')?.value || '').trim().toUpperCase();
+            const phoneLast4 = (document.getElementById('track-phone-last4')?.value || '').replace(/\D/g, '').slice(-4);
+            const resultEl = document.getElementById('track-result');
+            const btn = document.getElementById('btn-track-order');
+            if (!resultEl || !btn) return;
+
+            if (!orderNumber || phoneLast4.length < 4) {
+                resultEl.classList.remove('hidden');
+                resultEl.innerHTML = '<div class="text-rose-600 font-bold">أدخل رقم الطلب وآخر 4 أرقام من الموبايل.</div>';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'جاري البحث...';
+            try {
+                const res = await fetch(
+                    `${TRACK_API_BASE}/api/public/orders/track?order_number=${encodeURIComponent(orderNumber)}&phone_last4=${encodeURIComponent(phoneLast4)}`
+                );
+                const data = await res.json().catch(() => ({}));
+                resultEl.classList.remove('hidden');
+
+                if (!res.ok) {
+                    resultEl.innerHTML = `<div class="text-rose-600 font-bold">${esc(data.error || 'تعذر العثور على الطلب')}</div>`;
+                    return;
+                }
+
+                const statusText = TRACK_STATUS_LABELS[data.status] || data.status;
+                const savedInv = getSavedInvoice(data.order_number);
+                resultEl.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <b class="text-stone-900">${esc(data.order_number)}</b>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-700">${esc(statusText)}</span>
+                    </div>
+                    <div class="text-xs text-stone-500">المحافظة: ${esc(data.governorate || '—')}</div>
+                    <div class="text-xs text-stone-600">الشحن: <b>${money(data.shipping_cost || 0)}</b> | الإجمالي: <b>${money(data.total_amount || 0)}</b></div>
+                    ${savedInv ? `<button type="button" onclick="openSavedInvoiceByOrder('${esc(data.order_number)}')" class="mt-2 w-full bg-stone-900 hover:bg-stone-800 text-white py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-2"><i class="fa-solid fa-file-invoice"></i> عرض / حفظ الفاتورة PDF</button>` : ''}
+                `;
+            } catch {
+                resultEl.classList.remove('hidden');
+                resultEl.innerHTML = '<div class="text-rose-600 font-bold">تعذر الاتصال بالسيرفر، حاول مرة أخرى.</div>';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'بحث عن الطلب';
+            }
+        }
+
         window.onload = () => { saveAndRenderCart(); calculatePrintPrice(); loadCatalog(); };
-        const TRACK_API_BASE = 'https://sotoury-api.abdo-eid197lk.workers.dev';
-const TRACK_STATUS_LABELS = {
-  pending_payment_review: 'بانتظار مراجعة التحويل',
-  confirmed: 'تم التأكيد وجارٍ التنفيذ',
-  cancelled: 'ملغي',
-};
-
-function openTrackModal() {
-  const m = document.getElementById('track-modal');
-  if (!m) return;
-  m.classList.remove('hidden');
-  m.classList.add('flex');
-}
-
-function closeTrackModal() {
-  const m = document.getElementById('track-modal');
-  if (!m) return;
-  m.classList.add('hidden');
-  m.classList.remove('flex');
-}
-
-async function trackOrder() {
-  const orderNumber = (document.getElementById('track-order-num')?.value || '').trim().toUpperCase();
-  const phoneLast4 = (document.getElementById('track-phone-last4')?.value || '').replace(/\D/g, '').slice(-4);
-  const resultEl = document.getElementById('track-result');
-  const btn = document.getElementById('btn-track-order');
-  if (!resultEl || !btn) return;
-
-  if (!orderNumber || phoneLast4.length < 4) {
-    resultEl.classList.remove('hidden');
-    resultEl.innerHTML = '<div class="text-rose-600 font-bold">أدخل رقم الطلب وآخر 4 أرقام من الموبايل.</div>';
-    return;
-  }
-
-  btn.disabled = true;
-  btn.textContent = 'جاري البحث...';
-  try {
-    const res = await fetch(
-      `${TRACK_API_BASE}/api/public/orders/track?order_number=${encodeURIComponent(orderNumber)}&phone_last4=${encodeURIComponent(phoneLast4)}`
-    );
-    const data = await res.json().catch(() => ({}));
-    resultEl.classList.remove('hidden');
-
-    if (!res.ok) {
-      resultEl.innerHTML = `<div class="text-rose-600 font-bold">${data.error || 'تعذر العثور على الطلب'}</div>`;
-      return;
-    }
-
-    const statusText = TRACK_STATUS_LABELS[data.status] || data.status;
-    resultEl.innerHTML = `
-      <div class="flex items-center justify-between gap-2">
-        <b class="text-stone-900">${data.order_number}</b>
-        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-700">${statusText}</span>
-      </div>
-      <div class="text-xs text-stone-500">المحافظة: ${data.governorate || '—'}</div>
-      <div class="text-xs text-stone-600">الشحن: <b>${Number(data.shipping_cost || 0)} ج.م</b> | الإجمالي: <b>${Number(data.total_amount || 0)} ج.م</b></div>
-    `;
-  } catch {
-    resultEl.classList.remove('hidden');
-    resultEl.innerHTML = '<div class="text-rose-600 font-bold">تعذر الاتصال بالسيرفر، حاول مرة أخرى.</div>';
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'بحث عن الطلب';
-  }
-}
     </script>
-    <div id="track-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
-  <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-stone-800">
-    <div class="flex items-center justify-between">
-      <h3 class="font-extrabold text-lg text-stone-900">تتبع حالة طلبك</h3>
-      <button type="button" onclick="closeTrackModal()" class="text-stone-400 hover:text-stone-700 text-xl font-bold">×</button>
-    </div>
-
-    <div class="space-y-3">
-      <div>
-        <label class="block text-xs font-bold text-stone-600 mb-1">رقم الطلب</label>
-        <input id="track-order-num" type="text" placeholder="مثال: ST-W477807" class="w-full px-3.5 py-2.5 rounded-xl border border-surface-border text-sm uppercase" />
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-stone-600 mb-1">آخر 4 أرقام من الموبايل</label>
-        <input id="track-phone-last4" type="text" inputmode="numeric" maxlength="4" placeholder="4419" class="w-full px-3.5 py-2.5 rounded-xl border border-surface-border text-sm" />
-      </div>
-      <button id="btn-track-order" type="button" onclick="trackOrder()" class="w-full bg-brand-500 hover:bg-brand-600 text-white py-2.5 rounded-xl text-sm font-bold">
-        بحث عن الطلب
-      </button>
-    </div>
-
-    <div id="track-result" class="hidden rounded-2xl border border-surface-border bg-stone-50 p-4 text-sm space-y-2"></div>
-  </div>
-</div>
 </body>
 </html>
