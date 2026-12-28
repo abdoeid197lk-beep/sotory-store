@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سطوري | ورقك ومطبوعاتك جاهزة على سطورك</title>
+    <title>سطوري | من فكرتك .... لمنتجك </title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,6 +65,9 @@
                 <button onclick="openCartDrawer()" class="relative bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 shadow-sm transition active:scale-95">
                     <i class="fa-solid fa-cart-shopping"></i>
                     <span class="hidden sm:inline">السلة</span>
+                    <button type="button" onclick="openTrackModal()" class="px-3.5 py-2 rounded-xl border border-surface-border bg-white hover:bg-brand-50 text-xs sm:text-sm font-bold text-stone-800 flex items-center gap-1.5">
+                      <i class="fa-solid fa-magnifying-glass"></i> تتبع طلبك
+                    </button>
                     <span id="cart-count-badge" class="bg-white text-brand-600 text-xs font-extrabold px-2 py-0.5 rounded-full min-w-[22px] text-center">0</span>
                 </button>
                 <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl border border-surface-border text-stone-700 hover:bg-stone-50" aria-label="القائمة">
@@ -777,6 +780,95 @@ const cartSnapshot = [...cart];
             m.classList.remove('flex');
         }
         window.onload = () => { saveAndRenderCart(); calculatePrintPrice(); loadCatalog(); };
+        const TRACK_API_BASE = 'https://sotoury-api.abdo-eid197lk.workers.dev';
+const TRACK_STATUS_LABELS = {
+  pending_payment_review: 'بانتظار مراجعة التحويل',
+  confirmed: 'تم التأكيد وجارٍ التنفيذ',
+  cancelled: 'ملغي',
+};
+
+function openTrackModal() {
+  const m = document.getElementById('track-modal');
+  if (!m) return;
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+
+function closeTrackModal() {
+  const m = document.getElementById('track-modal');
+  if (!m) return;
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+
+async function trackOrder() {
+  const orderNumber = (document.getElementById('track-order-num')?.value || '').trim().toUpperCase();
+  const phoneLast4 = (document.getElementById('track-phone-last4')?.value || '').replace(/\D/g, '').slice(-4);
+  const resultEl = document.getElementById('track-result');
+  const btn = document.getElementById('btn-track-order');
+  if (!resultEl || !btn) return;
+
+  if (!orderNumber || phoneLast4.length < 4) {
+    resultEl.classList.remove('hidden');
+    resultEl.innerHTML = '<div class="text-rose-600 font-bold">أدخل رقم الطلب وآخر 4 أرقام من الموبايل.</div>';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'جاري البحث...';
+  try {
+    const res = await fetch(
+      `${TRACK_API_BASE}/api/public/orders/track?order_number=${encodeURIComponent(orderNumber)}&phone_last4=${encodeURIComponent(phoneLast4)}`
+    );
+    const data = await res.json().catch(() => ({}));
+    resultEl.classList.remove('hidden');
+
+    if (!res.ok) {
+      resultEl.innerHTML = `<div class="text-rose-600 font-bold">${data.error || 'تعذر العثور على الطلب'}</div>`;
+      return;
+    }
+
+    const statusText = TRACK_STATUS_LABELS[data.status] || data.status;
+    resultEl.innerHTML = `
+      <div class="flex items-center justify-between gap-2">
+        <b class="text-stone-900">${data.order_number}</b>
+        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-brand-100 text-brand-700">${statusText}</span>
+      </div>
+      <div class="text-xs text-stone-500">المحافظة: ${data.governorate || '—'}</div>
+      <div class="text-xs text-stone-600">الشحن: <b>${Number(data.shipping_cost || 0)} ج.م</b> | الإجمالي: <b>${Number(data.total_amount || 0)} ج.م</b></div>
+    `;
+  } catch {
+    resultEl.classList.remove('hidden');
+    resultEl.innerHTML = '<div class="text-rose-600 font-bold">تعذر الاتصال بالسيرفر، حاول مرة أخرى.</div>';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'بحث عن الطلب';
+  }
+}
     </script>
+    <div id="track-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
+  <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-stone-800">
+    <div class="flex items-center justify-between">
+      <h3 class="font-extrabold text-lg text-stone-900">تتبع حالة طلبك</h3>
+      <button type="button" onclick="closeTrackModal()" class="text-stone-400 hover:text-stone-700 text-xl font-bold">×</button>
+    </div>
+
+    <div class="space-y-3">
+      <div>
+        <label class="block text-xs font-bold text-stone-600 mb-1">رقم الطلب</label>
+        <input id="track-order-num" type="text" placeholder="مثال: ST-W477807" class="w-full px-3.5 py-2.5 rounded-xl border border-surface-border text-sm uppercase" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-stone-600 mb-1">آخر 4 أرقام من الموبايل</label>
+        <input id="track-phone-last4" type="text" inputmode="numeric" maxlength="4" placeholder="4419" class="w-full px-3.5 py-2.5 rounded-xl border border-surface-border text-sm" />
+      </div>
+      <button id="btn-track-order" type="button" onclick="trackOrder()" class="w-full bg-brand-500 hover:bg-brand-600 text-white py-2.5 rounded-xl text-sm font-bold">
+        بحث عن الطلب
+      </button>
+    </div>
+
+    <div id="track-result" class="hidden rounded-2xl border border-surface-border bg-stone-50 p-4 text-sm space-y-2"></div>
+  </div>
+</div>
 </body>
 </html>
